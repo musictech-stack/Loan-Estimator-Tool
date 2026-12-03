@@ -1,0 +1,88 @@
+.print-button {
+    padding: 0.5rem 2.5rem;
+    border: 1px solid #475569;
+    border-radius: 0.5rem;
+    background: #515f73;
+    color: #f8fafc;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.print-button:hover {
+    background: #475569;
+}
+
+/* @media print {
+    .print-button {
+        display: none !important;
+    }
+} */
+
+
+@media print {
+
+    /* Respect the user's page orientation preference */
+    @page {
+        /* size: portrait; */
+        margin: 10mm;
+    }
+
+     /* Prevent horizontal overflow */
+    html,
+    body {
+        width: auto !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+    }
+
+    /* Ensure the comparison section fits the page */
+    .strategy-comparison {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep the table within printable width */
+    .strategy-comparison table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+
+    /* Prevent columns from extending beyond the page */
+    .strategy-comparison th,
+    .strategy-comparison td {
+        width: auto;
+        padding: 6px !important;
+        font-size: 10pt !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Give the metric column more room */
+    .strategy-comparison th:first-child,
+    .strategy-comparison td:first-child {
+        width: 20% !important;
+    }
+
+    /* Keep the remaining columns equally sized */
+    .strategy-comparison th:not(:first-child),
+    .strategy-comparison td:not(:first-child) {
+        width: 20% !important;
+    }
+
+    /* Prevent table rows from splitting */
+    .strategy-comparison tr {
+        break-inside: avoid;
+    }
+}
+

@@ -1,0 +1,18 @@
+.error-message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: #450a0a;
+    border: 1px solid #ef4444;
+    border-left-width: 6px;
+    border-radius: 0.5rem;
+    color: #fecaca;
+    font-size: 1rem;
+}
+
+.error-message-title {
+    color: #fca5a5;
+    font-size: 1.125rem;
+    font-weight: 700;
+}

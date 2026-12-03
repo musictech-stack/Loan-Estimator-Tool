@@ -1,0 +1,74 @@
+
+
+/**
+ * App component styles
+ * .app container and header styles
+ * .app-content grid layout
+ * this will define the layout for the main content within the app
+ */
+.app {
+    min-height: 100vh;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 2rem;
+    font-family: system-ui, sans-serif;
+}
+
+/**
+ * App container styles
+ * .app-container grid layout
+ * this will define the main layout for the app content
+ */
+.app-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+}
+
+/**
+ * App header styles
+ * .app-header container and typography
+ * this will define the styles for the app header section including the title and description
+ */
+.app-header {
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 1rem;
+}
+
+/**
+ * App header typography styles
+ * .app-header h1 and .app-header p
+ * this will define the font size, weight, and color for the header text
+ */
+.app-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/**
+ * App header paragraph styles
+ * .app-header p
+ * this will define the font size, color, and margin for the header paragraph text
+ */
+.app-header p {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/**
+ * App content styles
+ * .app-content grid layout
+ * this will define the layout for the main content within the app
+ */
+.app-content {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 320px), 1fr)
+    );
+    gap: 2rem;
+    align-items: start;
+}

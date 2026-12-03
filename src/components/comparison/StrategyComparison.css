@@ -1,0 +1,198 @@
+
+.strategy-comparison {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #334155;
+    overflow: hidden;
+}
+
+.comparison-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.comparison-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0;
+    color: #f8fafc;
+}
+
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 0.75rem;
+    white-space: nowrap;
+}
+
+.comparison-table thead {
+    border-bottom: 1px solid #334155;
+    color: #94a3b8;
+}
+
+.comparison-table tbody tr {
+    border-bottom: 1px solid #33415533;
+}
+
+.comparison-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.comparison-table tbody th {
+    font-weight: 400;
+    color: #94a3b8;
+}
+
+.comparison-table tbody td {
+    color: #f8fafc;
+}
+
+.comparison-table .highlight-row {
+    background: #0f172a44;
+}
+
+.comparison-table .highlight-row th,
+.comparison-table .highlight-row td {
+    font-weight: 700;
+}
+
+
+@media print {
+
+    @page {
+        margin: 10mm;
+    }
+
+    .app-header,
+    .loan-input-form,
+    .print-button {
+        display: none !important;
+    }
+
+    html,
+    body,
+    #root,
+    .app {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        overflow: visible !important;
+    }
+
+    .strategy-comparison {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .comparison-header {
+        margin-bottom: 10px !important;
+    }
+
+    .comparison-title {
+        color: #000 !important;
+        font-size: 20pt !important;
+    }
+
+    .comparison-table-wrapper {
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+    }
+
+    .comparison-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        table-layout: auto !important;
+        border-collapse: collapse !important;
+        border-spacing: 0 !important;
+        font-size: 12pt !important;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        color: #000 !important;
+        padding: 9px 7px !important;
+        font-size: 12.5pt !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
+        box-sizing: border-box !important;
+        border-bottom: 1px solid #ccc !important;
+    }
+
+    /* Ensure the rightmost column is not clipped. */
+    .comparison-table th:last-child,
+    .comparison-table td:last-child {
+        border-right: 1px solid #ccc !important;
+    }
+
+    /* Ensure the table's right edge is visible. */
+    .comparison-table {
+        border-right: 1px solid #ccc !important;
+    }
+
+    .comparison-table thead {
+        display: table-header-group;
+    }
+
+    .comparison-table .highlight-row {
+        background: #f1f5f9 !important;
+    }
+
+    .comparison-table .highlight-row th,
+    .comparison-table .highlight-row td {
+        font-weight: 700 !important;
+    }
+
+    .comparison-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    @media print {
+
+    .comparison-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    /* Metric column: 28% */
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+        width: 28% !important;
+    }
+
+    /* Four strategy columns: 18% each */
+    .comparison-table th:not(:first-child),
+    .comparison-table td:not(:first-child) {
+        width: 18% !important;
+    }
+}   
+}
