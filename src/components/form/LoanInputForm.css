@@ -28,7 +28,7 @@
 .form-group > label {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #fff;
+    color: #ffffff;
     text-transform: uppercase;
 }
 
@@ -40,7 +40,7 @@
     border: 1px solid #334155;
     border-radius: 0.5rem;
     padding: 0.625rem;
-    color: #f8fafc;
+    color: #95cf6e;
     font-size: 1.2rem;
 }
 
