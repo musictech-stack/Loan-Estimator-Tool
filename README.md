@@ -2,6 +2,11 @@
 
 This application is a personal portfolio project created for educational and demonstration purposes only. 
 Calculations are estimates and should not be used as financial advice.
+This application is a portfolio demonstration developed
+                        for educational and informational purposes only. It is
+                        provided "AS IS" without any warranties or guarantees,
+                        express or implied, regarding the accuracy, reliability, availability,
+                        or completeness of its calculations, features, or results.
 
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
