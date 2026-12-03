@@ -33,7 +33,7 @@
  */
 .app-header {
     border-bottom: 1px solid #1e293b;
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
 }
 
 /**
@@ -42,9 +42,18 @@
  * this will define the font size, weight, and color for the header text
  */
 .app-header h1 {
-    font-size: 2rem;
-    font-weight: 700;
+    color: #f8fafc;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
     margin: 0;
+}
+
+.app-title-accent {
+    background: linear-gradient(100deg, #7dd3fc, #38bdf8);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /**
@@ -52,10 +61,38 @@
  * .app-header p
  * this will define the font size, color, and margin for the header paragraph text
  */
-.app-header p {
+.app-header-description {
     color: #94a3b8;
-    font-size: 0.875rem;
-    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0.75rem 0 0;
+    max-width: 760px;
+}
+
+.app-notices {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    max-width: 900px;
+}
+
+.app-notices p {
+    border: 1px solid #334155;
+    border-left: 3px solid #38bdf8;
+    border-radius: 0.375rem;
+    background: #111c31;
+    color: #cbd5e1;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    padding: 0.75rem 1rem;
+}
+
+.app-notices p + p {
+    border-left-color: #fbbf24;
+}
+
+.app-notices strong {
+    color: #f8fafc;
 }
 
 /**
@@ -71,4 +108,29 @@
     );
     gap: 2rem;
     align-items: start;
+}
+
+.app-disclaimer {
+    border: 1px solid #334155;
+    border-left: 4px solid #64748b;
+    border-radius: 0.5rem;
+    background: #111c31;
+    padding: 1.25rem 1.5rem;
+}
+
+.app-disclaimer h2 {
+    color: #f8fafc;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+}
+
+.app-disclaimer p {
+    color: #cbd5e1;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.app-disclaimer p + p {
+    margin-top: 0.75rem;
 }
