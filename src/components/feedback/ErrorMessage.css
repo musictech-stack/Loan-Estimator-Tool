@@ -7,12 +7,12 @@
     border: 1px solid #ef4444;
     border-left-width: 6px;
     border-radius: 0.5rem;
-    color: #fecaca;
+    color: #fff;
     font-size: 1rem;
 }
 
 .error-message-title {
-    color: #fca5a5;
+    color: #fff;
     font-size: 1.125rem;
     font-weight: 700;
 }

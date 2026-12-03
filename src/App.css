@@ -8,9 +8,12 @@
  */
 .app {
     min-height: 100vh;
-    background: #0f172a;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(14, 116, 144, 0.2), transparent 38rem),
+        radial-gradient(ellipse at 92% 18%, rgba(79, 70, 229, 0.14), transparent 34rem),
+        linear-gradient(160deg, #0b1220 0%, #0f172a 48%, #111827 100%);
     color: #f8fafc;
-    padding: 2rem;
+    padding: clamp(1rem, 4vw, 3rem);
     font-family: system-ui, sans-serif;
 }
 
@@ -23,7 +26,7 @@
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    gap: 2rem;
+    gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 /**
@@ -32,8 +35,17 @@
  * this will define the styles for the app header section including the title and description
  */
 .app-header {
-    border-bottom: 1px solid #1e293b;
-    padding-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    border-radius: 1.25rem;
+    background:
+        radial-gradient(ellipse at 88% 0%, rgba(56, 189, 248, 0.16), transparent 25rem),
+        linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.94));
+    box-shadow: 0 24px 70px rgba(2, 8, 23, 0.3);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    padding-bottom: clamp(2rem, 5vw, 3rem);
+    text-align: left;
 }
 
 /**
@@ -51,9 +63,7 @@
 }
 
 .app-title-accent {
-    background: linear-gradient(100deg, #7dd3fc, #38bdf8);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
 }
 
 /**
@@ -62,38 +72,45 @@
  * this will define the font size, color, and margin for the header paragraph text
  */
 .app-header-description {
-    color: #94a3b8;
+    color: #fff;
     font-size: 1rem;
     line-height: 1.65;
-    margin: 0.75rem 0 0;
-    max-width: 760px;
+    margin:1.25rem 0 0;;
+    max-width: 52rem;
 }
 
 .app-notices {
     display: grid;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-    max-width: 900px;
+    gap: 0.875rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    margin-top: 1.75rem;
+    margin-bottom: 0.01rem;
 }
 
 .app-notices p {
-    border: 1px solid #334155;
-    border-left: 3px solid #38bdf8;
-    border-radius: 0.375rem;
-    background: #111c31;
-    color: #cbd5e1;
+    border: 1px solid rgba(125, 212, 252, 0.747);
+    border-top: 2px solid #38bdf8;
+    border-radius: 0.75rem;
+    background: rgba(8, 18, 35, 0.56);
+    color: #fff;
     font-size: 0.8125rem;
     line-height: 1.6;
-    padding: 0.75rem 1rem;
+    padding: 1rem 1.125rem;
 }
 
 .app-notices p + p {
-    border-left-color: #fbbf24;
+    border-top-color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.16);
 }
 
 .app-notices strong {
     color: #f8fafc;
+    display: block;
+    margin-bottom: 0.25rem;
 }
+
+
+
 
 /**
  * App content styles
@@ -101,36 +118,57 @@
  * this will define the layout for the main content within the app
  */
 .app-content {
+    margin-top: 1rem; /* Adds 32px of space above the app content */ 
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 320px), 1fr)
-    );
+    grid-template-columns: 1fr;
     gap: 2rem;
     align-items: start;
+    margin-top: clamp(1rem, 1vw, 1rem);
 }
 
 .app-disclaimer {
-    border: 1px solid #334155;
-    border-left: 4px solid #64748b;
-    border-radius: 0.5rem;
-    background: #111c31;
-    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.92));
+    box-shadow: 0 18px 48px rgba(2, 8, 23, 0.2);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    text-align: left;
 }
 
 .app-disclaimer h2 {
     color: #f8fafc;
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    margin: 0 0 1rem;
 }
 
 .app-disclaimer p {
-    color: #cbd5e1;
+    color: #fff;
     font-size: 0.875rem;
-    line-height: 1.6;
+    line-height: 1.75;
 }
 
 .app-disclaimer p + p {
-    margin-top: 0.75rem;
+    margin-top: 1rem;
+}
+
+.app-footer {
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(120, 83, 16, 0.18), rgba(30, 41, 59, 0.72));
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    text-align: left;
+}
+
+.app-footer h2 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0 0 0.5rem;
+}
+
+.app-footer p {
+    color: #fff;
+    font-size: 0.875rem;
+    line-height: 1.7;
 }

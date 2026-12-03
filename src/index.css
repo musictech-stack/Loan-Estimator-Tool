@@ -1,6 +1,6 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  --text: #fff;
+  --text-h: #fff;
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
@@ -32,8 +32,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
+    --text: #fff;
+    --text-h: #fff;
     --bg: #16171d;
     --border: #2e303a;
     --code-bg: #1f2028;
@@ -54,8 +54,9 @@
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+  text-align: left;
+  border-inline: 1px solid rgba(148, 163, 184, 0.12);
+  background: #0b1220;
   min-height: 100svh;
   display: flex;
   flex-direction: column;

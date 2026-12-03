@@ -6,7 +6,7 @@ import { StrategyComparison } from './components/comparison/StrategyComparison';
 import { DEFAULT_LOAN_INPUT } from './constants/loanForm';
 import type { LoanInput } from './types/loan';
 import { calculateLoan } from './utils/loan/calculateLoan';
-
+import './App.css';
 export const App = () => {
     const [input, setInput] = useState<LoanInput>(DEFAULT_LOAN_INPUT);
 
@@ -47,6 +47,7 @@ export const App = () => {
                             incomplete, unavailable, or may not function as
                             intended. Functionality and results may change as
                             development continues.
+
                         </p>
                     </div>
                 </header>
