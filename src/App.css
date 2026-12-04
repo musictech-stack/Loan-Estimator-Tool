@@ -22,8 +22,17 @@
  * .app-container grid layout
  * this will define the main layout for the app content
  */
-.app-container {
+
+/* .app-container {  // this will leave empty space around the app content 
     max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+} */
+
+.app-container {
+    width: 100%;
+    max-width: 1560px; /* Expands into the side space on wide monitors */
     margin: 0 auto;
     display: grid;
     gap: clamp(1.25rem, 3vw, 2rem);
@@ -133,13 +142,28 @@
  * .app-content grid layout
  * this will define the layout for the main content within the app
  */
-.app-content {
-    margin-top: 1rem; /* Adds 32px of space above the app content */ 
+ 
+/* .app-content {
+    margin-top: 1rem; /* Adds 32px of space above the app content 
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
     align-items: start;
     margin-top: clamp(1rem, 1vw, 1rem);
+    } */
+     
+.app-content {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on mobile/tablet */
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Two-column dashboard layout on desktop */
+@media (min-width: 1024px) {
+    .app-content {
+        grid-template-columns: minmax(340px, 420px) 1fr;
+    }
 }
 
 /* .app-disclaimer {
