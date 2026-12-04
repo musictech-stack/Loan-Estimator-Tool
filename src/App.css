@@ -222,6 +222,13 @@
     line-height: 1.7;
 }
 
+
+/**
+ * Print-specific styles for the loan calculator app.
+ * Ensures full-width layout, hides interactive elements,
+ * and formats strategy cards, tables, disclaimers, and footers
+ * for optimal printing on letter-sized paper.
+ */
 @media print {
   *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
@@ -233,7 +240,7 @@
     margin: 0.25in;
   }
 
-  /* 1. Neutralize all width constraints, padding, and centering on print */
+  /* 1. Neutralize grid and width constraints for full-page width */
   html, body, #root, .app, .app-container, .app-content, main {
     width: 100% !important;
     max-width: 100% !important;
@@ -245,20 +252,18 @@
     color: #000000 !important;
   }
 
-  /* 2. Hide sidebars, inputs, buttons, and anything non-report */
+  /* 2. Hide interactive elements and headers that shouldn't print */
   button,
   select,
   .print-hide,
   .pill-toggle,
   aside,
   .sidebar,
-  .app-header,
-  .app-disclaimer,
-  .app-footer {
+  .app-header {
     display: none !important;
   }
 
-  /* 3. Force the strategy card to occupy the entire width edge-to-edge */
+  /* 3. Strategy card layout spanning full width */
   .strategy-card,
   .amortization-card {
     width: 100% !important;
@@ -269,8 +274,8 @@
     border: 1px solid #94a3b8 !important;
     border-top: 2px solid #000000 !important;
     border-radius: 0 !important;
-    padding: 4px !important;
-    margin: 0 !important;
+    padding: 6px 8px !important;
+    margin: 0 0 6px 0 !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -281,7 +286,7 @@
     margin: 0 0 4px 0 !important;
   }
 
-  /* 4. Make the table stretch 100% edge-to-edge with explicit column proportions */
+  /* 4. Table styling and precise proportional widths */
   .table-scroll-wrapper {
     width: 100% !important;
     max-height: none !important;
@@ -307,7 +312,6 @@
     color: #000000 !important;
   }
 
-  /* 5. Set precise percentage widths so columns span the full page width evenly */
   .strategy-card th:first-child,
   .strategy-card td:first-child {
     width: 32% !important;
@@ -326,4 +330,143 @@
     font-size: 7pt !important;
     text-transform: uppercase;
   }
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: letter portrait;
+    margin: 0.2in;
+  }
+
+  /* 1. Neutralize grid and width constraints for full-page width */
+  html, body, #root, .app, .app-container, .app-content, main {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* 2. Hide interactive elements, buttons, headers, and sidebars */
+  button,
+  select,
+  .print-hide,
+  .pill-toggle,
+  aside,
+  .sidebar,
+  .app-header {
+    display: none !important;
+  }
+
+  /* 3. Strategy card layout spanning full width */
+  .strategy-card,
+  .amortization-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 2px solid #000000 !important;
+    border-radius: 0 !important;
+    padding: 3px 5px !important;
+    margin: 0 0 3px 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .strategy-card h2 {
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    margin: 0 0 2px 0 !important;
+  }
+
+  /* Give the entire table wrapper a clean outer border so all four sides are solid */
+  .table-scroll-wrapper {
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 2px !important;
+  }
+
+  .strategy-card table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    font-size: 7pt !important;
+    border: none !important; /* Managed by the wrapper now */
+  }
+
+  .strategy-card th,
+  .strategy-card td {
+    padding: 1.5px 3px !important;
+    line-height: 1.05 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    border-right: 1px solid #cbd5e1 !important;
+    text-align: right !important;
+    word-break: break-word !important;
+    color: #000000 !important;
+  }
+
+  /* Clear the individual left cell border since the wrapper handles the outer box */
+  .strategy-card th:first-child,
+  .strategy-card td:first-child {
+    width: 32% !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-left: none !important; 
+  }
+  .strategy-card th:nth-child(n+2),
+  .strategy-card td:nth-child(n+2) {
+    width: 17% !important;
+  }
+
+  .strategy-card th {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+    font-size: 6.5pt !important;
+    text-transform: uppercase;
+    border-top: 1px solid #cbd5e1 !important;
+  }
+
+  /* 5. Large 9pt disclaimer text designed to fit on the same single page */
+  .app-disclaimer,
+  .app-footer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 2px solid #64748b !important;
+    border-radius: 0 !important;
+    padding: 4px 6px !important;
+    margin-top: 3px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .app-disclaimer h2,
+  .app-footer h2 {
+    color: #000000 !important;
+    font-size: 8pt !important;
+    margin: 0 0 2px 0 !important;
+  }
+
+  .app-disclaimer p,
+  .app-footer p {
+    color: #0f172a !important;
+    font-size: 9pt !important;
+    line-height: 1.15 !important;
+    margin: 0 0 2px 0 !important;
+  }
+}
 }
